@@ -28,9 +28,31 @@ export default function InfoPage() {
 
                     {/* About Me Card */}
                     <motion.div
-                        initial={{ x: 50, opacity: 0 }}
-                        whileInView={{ x: 0, opacity: 1 }}
+                        initial={{
+                            opacity: 0,
+                            rotateY: -90,
+                            rotateX: 30,
+                            scale: 0.8,
+                            z: -200
+                        }}
+                        whileInView={{
+                            opacity: 1,
+                            rotateY: 0,
+                            rotateX: 0,
+                            scale: 1,
+                            z: 0
+                        }}
+                        transition={{
+                            duration: 1.2,
+                            ease: [0.25, 0.46, 0.45, 0.94],
+                            delay: 0.2
+                        }}
+                        viewport={{ once: true, margin: "-100px" }}
                         className="glass-panel p-8 md:p-12 space-y-8"
+                        style={{
+                            perspective: "1000px",
+                            transformStyle: "preserve-3d"
+                        }}
                     >
                         <h3 className="text-3xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-white to-zinc-500">
                             The Journey
